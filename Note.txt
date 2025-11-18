@@ -1,0 +1,12 @@
+create virtual env in python:
+python -m venv venv
+
+active venv:
+.\venv\Scripts\Activate.ps1
+
+install locust:
+pip install --upgrade pip setuptools wheel
+pip install locust
+
+install all packages
+pip install -r requirements.txt
