@@ -24,6 +24,7 @@ pluggy==1.6.0
 psutil==7.2.2
 Pygments==2.20.0
 pytest==9.1.1
+python-dotenv==1.2.2
 python-engineio==4.13.4
 python-socketio==5.16.4
 pyzmq==27.1.0
