@@ -1,15 +1,15 @@
-from locust import task, between
+"""Read only browsing behavior."""
 
-from clients.booking_client import BookingClient
+import random
 
-
-class BrowseBookingTask:
-
-    wait_time = between(1, 3)
-
-    def __init__(self, client):
-        self.booking_client = BookingClient(client)
-
-    @task
-    def get_all_bookings(self):
+class BrowseBookingTasks:
+    def list_bookings(self):
         self.booking_client.get_all_bookings()
+
+    def view_booking(self):
+        bookings = self.booking_client.get_all_bookings()
+        if bookings:
+            self.booking_client.get_booking_by_id(random.choice(bookings)["bookingid"])
+
+    def ping(self):
+        self.booking_client.health_check()
